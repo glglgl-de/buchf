@@ -14,6 +14,11 @@ classifiers = [
 license = "WTFPL"
 license-files = ["LICEN[CS]E*"]
 
+[tool.setuptools]
+#packages = ["baseclasses", "elements"]
+#py-modules = ["__init__"] # dash, not underscore
+#py-modules = ['bf.py', 'kk.py']
+
 [project.urls]
 Homepage = "https://github.com/pypa/sampleproject"
 Issues = "https://github.com/pypa/sampleproject/issues"
