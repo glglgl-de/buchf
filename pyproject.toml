@@ -19,6 +19,9 @@ license-files = ["LICEN[CS]E*"]
 #py-modules = ["__init__"] # dash, not underscore
 #py-modules = ['bf.py', 'kk.py']
 
+[project.scripts]
+mycut = "mycut:mycut_main"
+
 [project.urls]
 Homepage = "https://github.com/pypa/sampleproject"
 Issues = "https://github.com/pypa/sampleproject/issues"
