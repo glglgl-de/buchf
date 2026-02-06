@@ -220,6 +220,9 @@ def vorrat(state, callname, name, a, b='1', c='0'):
 def reserviert(state, callname, name, a, b='1', c='0'):
     return [Part(callname + ":" + name, Value('S', (XDecimal(a) * XDecimal(b) + XDecimal(c)).quantize(CENT)))]
 
+def afa_fix(state, callname, name, a, b='1', c='0'):
+    return [Part("AfA:" + name, Value('H', (XDecimal(a) * XDecimal(b) + XDecimal(c)).quantize(Decimal(1))))]
+
 def months(tdelta):
     return int(round(tdelta.days / 365.25 * 12))
 
