@@ -372,6 +372,7 @@ class LZString:
 
 ############ /
 
+MyLZString = LZString
 
 @Command.register('SANKEY')
 def sankey(cmd):
@@ -389,6 +390,6 @@ def sankey(cmd):
         try:
             from lzstring import LZString
         except ImportError:
-            pass
+            LZString = MyLZString
         s = LZString().compressToEncodedURIComponent("\n".join(collected))
         print("https://sankeymatic.com/build/?" + urllib.parse.urlencode(dict(i=s)))
