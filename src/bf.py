@@ -863,7 +863,10 @@ def t(cmd):
         # last_b comes from "normal iteration" or END.
         print_t_account(cmd.choose_b, file=cmd.state.outfile)
 
-class VerifyMismatch(RuntimeError):
+class ExpectedError(RuntimeError):
+    pass
+
+class VerifyMismatch(ExpectedError):
     pass
 
 @Command.register('VERIFY', full=False)
@@ -1426,7 +1429,12 @@ def main():
         outfile = stdout
     with outfile:
         state = State(outfile)
-        state.process_file(*args)
+        try:
+            state.process_file(*args)
+        except ExpectedError as e:
+            print(repr(e))
+            #print(e)
+            raise e.with_traceback(None)
 
 if __name__ == '__main__':
     import sys
