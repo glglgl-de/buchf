@@ -710,9 +710,16 @@ def terminal_size():
         import fcntl, termios, struct
     except ImportError:
         return _get_terminal_size_windows() or DUMMY_TERMINAL_SIZE
-    h, w, hp, wp = struct.unpack('HHHH',
-        fcntl.ioctl(2, termios.TIOCGWINSZ,
-        struct.pack('HHHH', 0, 0, 0, 0)))
+    try:
+        h, w, hp, wp = struct.unpack('HHHH',
+            fcntl.ioctl(2, termios.TIOCGWINSZ,
+            struct.pack('HHHH', 0, 0, 0, 0)))
+    except OSError as e:
+        import errno
+        if e.errno == errno.ENOTTY: # [Errno 25] Inappropriate ioctl for device
+            return DUMMY_TERMINAL_SIZE
+        else:
+            raise e
     return w, h
 
 def barpart(part, w, s):
