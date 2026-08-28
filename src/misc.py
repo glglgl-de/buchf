@@ -75,14 +75,19 @@ def all_pipe(state, cmdname, text=None):
     foo:H100	foo:H100
     """
     import re
-    #r = re.compile(r'\|(.*)')
+    # Simple form: |, ||, ||| etc.
+    r_simple = re.compile(r'\|(\|+[^|]*)')
     r = re.compile(r'\|(((\d+)\|)?(\d*)\|)?(.*)')
     for kto in list(state.konten): # list() in order to prevent change during iteration
-        m = r.match(kto)
-        if m: # and (not extra or m.group(1) == extra):
-            #print(m, m.groups(), m.group(5))
-            t = text or kto
-            yield (t, kto + ':A') + tuple(unpipe(state, kto, m, text=text))
+        t = text or kto
+        m_simple = r_simple.match(kto)
+        if m_simple:
+             newkto = m_simple.group(1)
+             yield (t, kto + ':A', newkto + ':Z')
+        else:
+            m = r.match(kto)
+            if m: # and (not extra or m.group(1) == extra):
+                yield (t, kto + ':A') + tuple(unpipe(state, kto, m, text=text))
 
 @defs("?!")
 @bf.define_tuples
